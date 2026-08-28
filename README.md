@@ -30,15 +30,6 @@ A single-page executive dashboard designed to answer five core business question
 - **Actionable detail:** Top 10 dead stock SKUs ranked by cost value tied up (not just by age)
 - **Interactivity:** Year, store, and category filtering via slicers
 
-## Key DAX Measures
-```
-Total Revenue = CALCULATE(SUM(Sales[FinalPrice_INR]), Sales[PriceStatus] <> "Error/Refund")
-Total Orders = DISTINCTCOUNT(Sales[OrderID])
-Average Order Value = DIVIDE([Total Revenue], [Total Orders])
-Dead Stock Value = CALCULATE(SUM(Sales[CostPrice_INR]), Sales[StockStatus] = "In Stock", Sales[DaysInInventory] > 180)
-Repeat Customer Rate = DIVIDE(CALCULATE(COUNTROWS(Sales), Sales[CustomerType] = "Repeat"), COUNTROWS(Sales))
-```
-
 ## Files in This Repository
 ```
 ├── README.md
